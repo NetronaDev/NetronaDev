@@ -1,28 +1,16 @@
-<img src="assets/netrona-mark.png" alt="Netrona" width="64" align="left">
+<a href="https://netrona.me"><img src="assets/netrona-banner.png" alt="Netrona. Wire Robinhood Chain into one plan." width="100%"></a>
 
-### Netrona
+Netrona finds the protocols on Robinhood Chain from their own contracts and wires them together. Pick a swap here and a
+vault deposit there; Netrona joins them into one plan, rehearses it on the newest block, then hands it to your wallet.
 
-Robinhood Chain protocols, wired together. Pick a swap here and a vault deposit there; Netrona joins them into one
-plan, rehearses it on the newest block, then hands it to your wallet.
+**[Open netrona.me](https://netrona.me)** · [Composer](https://netrona.me/composer) · [Protocol map](https://netrona.me/graph) · [Docs](https://netrona.me/docs) · [Developers](https://netrona.me/developers) · [X](https://x.com/netroname)
 
-[netrona.me](https://netrona.me) · [Composer](https://netrona.me/composer) · [Protocol map](https://netrona.me/graph) · [Docs](https://netrona.me/docs) · [Developers](https://netrona.me/developers)
+#### Four moves behind every plan
 
-<br clear="left">
-
-#### One plan, end to end
-
-```mermaid
-flowchart LR
-    A([ETH in your wallet]) -->|Swap · Uniswap V3| B([USDG])
-    B -->|Deposit · Morpho Vaults V2| C([Vault shares])
-    C --> D{{Dry run on the newest block}}
-    D --> E[[Your wallet signs]]
-```
-
-Every plan goes through the same four moves. **Find**: factories on chain tell Netrona which contracts exist and what
-each one accepts. **Connect**: each market becomes a wire from the token it takes to the token it gives back.
-**Rehearse**: a fresh quote and a dry run list every token in and out before the wallet opens. **Sign**: one
-transaction through the Netrona router, or step by step to each protocol.
+1. **Find.** Factories on chain tell Netrona which contracts exist and what each one accepts. No list is kept by hand.
+2. **Connect.** Each market becomes a wire from the token it takes to the token it gives back.
+3. **Rehearse.** A fresh quote and a dry run on the newest block list every token in and out before the wallet opens.
+4. **Sign.** One transaction through the Netrona router, or step by step to each protocol.
 
 #### What stays yours
 
@@ -31,29 +19,29 @@ transaction through the Netrona router, or step by step to each protocol.
 - **Open entry.** Any protocol with public contracts can be wired in, with no listing deal.
 - **Facts, not ratings.** Protocol pages show what their contracts report. Nothing is scored or ranked.
 
-#### Wired on Robinhood Chain (4663)
+#### Wired today
 
-Router fee: 10 basis points of the amount in, shown in the plan before you sign. Protocols keep their own pool and
-vault fees.
+Uniswap V3 · Uniswap V4 (hook-free pools) · ERC-4626 vaults, including Morpho Vaults V2 · Morpho Blue lending.
+Router fee: 10 basis points of the amount in, shown in the plan before you sign.
 
-- NetronaRouter · [`0xA3b33Ce03A2A1c06FCf3D008C6f2893Beeb35A03`](https://robinhoodchain.blockscout.com/address/0xA3b33Ce03A2A1c06FCf3D008C6f2893Beeb35A03)
-- Uniswap V3 adapter · [`0x902b1702b9DfB22D4F12c7248Dde1C3039F3F955`](https://robinhoodchain.blockscout.com/address/0x902b1702b9DfB22D4F12c7248Dde1C3039F3F955)
-- Uniswap V4 adapter · [`0xa889c07832E52F64Afa6C9f5d45dA14cFC0D9A42`](https://robinhoodchain.blockscout.com/address/0xa889c07832E52F64Afa6C9f5d45dA14cFC0D9A42)
-- ERC-4626 vault adapter · [`0xe23B3EaD8d652be0954C7A32a1caAcEC1cb6c23e`](https://robinhoodchain.blockscout.com/address/0xe23B3EaD8d652be0954C7A32a1caAcEC1cb6c23e)
-- Morpho Blue adapter · [`0xfd6ea91019c7c8e36694d018FBD78cD00af9b371`](https://robinhoodchain.blockscout.com/address/0xfd6ea91019c7c8e36694d018FBD78cD00af9b371)
-- NetronaRegistry · [`0x2FE0bEE0A2e32350a04FecB61Ba5FedAd625d633`](https://robinhoodchain.blockscout.com/address/0x2FE0bEE0A2e32350a04FecB61Ba5FedAd625d633)
-- NetronaAutomation · [`0x16b3CeD62C79CFb1AB8C231e8A246f15028944AE`](https://robinhoodchain.blockscout.com/address/0x16b3CeD62C79CFb1AB8C231e8A246f15028944AE)
+#### Repositories
 
-All seven have their source verified on [Sourcify](https://sourcify.dev) as an exact match.
+- [**netrona**](https://github.com/NetronaDev/netrona) · the full product: contracts, SDK, indexer, MCP server and the site.
+- [**contracts**](https://github.com/NetronaDev/contracts) · the Solidity sources exactly as deployed on Robinhood Chain (4663), with every address.
+- [**verify**](https://github.com/NetronaDev/verify) · read-only checks of the live deployment that anyone can run.
 
-#### Read it from the chain
+#### Check it yourself
 
 ```sh
-RPC=https://rpc.mainnet.chain.robinhood.com
-ROUTER=0xA3b33Ce03A2A1c06FCf3D008C6f2893Beeb35A03
-cast call $ROUTER "feeBps()(uint16)" --rpc-url $RPC                                                   # 10
-cast call $ROUTER "isAdapter(address)(bool)" 0x902b1702b9DfB22D4F12c7248Dde1C3039F3F955 --rpc-url $RPC  # true
+git clone https://github.com/NetronaDev/verify && cd verify
+npm install && npm run verify
 ```
 
-Source: [NetronaDev/netrona](https://github.com/NetronaDev/netrona) holds the contracts, the SDK, the indexer, the MCP
-server and the site.
+```text
+ok    router source is an exact match on Sourcify
+ok    router fee is 10 bps
+ok    uniswapV3Adapter is allowlisted on the router
+ok    router holds no USDG
+...
+44 passed, 0 failed
+```
