@@ -41,7 +41,8 @@ npm install && npm run verify
 ok    router source is an exact match on Sourcify
 ok    router fee is 10 bps
 ok    uniswapV3Adapter is allowlisted on the router
+ok    ntrLock holds at least the NTR it owes
 ok    router holds no USDG
 ...
-44 passed, 0 failed
+57 passed, 0 failed
 ```
